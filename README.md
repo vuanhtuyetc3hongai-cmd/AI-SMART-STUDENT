@@ -1,3 +1,4 @@
+> Góc chia sẻ: bài đăng hiện ngay, không cần duyệt (REQUIRE_APPROVAL = 0).
 > 🌐 Website: https://ai-smart-student.pages.dev
 
 # AI SMART STUDENT: hướng dẫn đưa web lên mạng
