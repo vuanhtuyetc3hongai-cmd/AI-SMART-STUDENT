@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI SMART STUDENT</title>
+<meta name="description" content="Website học tập về trí tuệ nhân tạo cho học sinh THPT theo lộ trình 5 phần: hiểu về AI, học cùng AI, AI có trách nhiệm, thử thách và tự đánh giá. Có bài học về cách AI hoạt động, ảo giác, thiên kiến, kiểm chứng thông tin và liêm chính học thuật. Có đố vui Thật hay ảo, trò thám tử kiểm chứng, phòng thí nghiệm prompt, tự đánh giá thói quen dùng AI và công cụ hướng nghiệp theo mô hình Ikigai, cùng Góc chia sẻ để mọi người đăng bài, thích và bình luận. Giao diện sáng màu, vàng và xanh lam, dạng trang web nhiều phần.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#0e1424);--ink:light-dark(#14182b,#eef1fb);--mute:light-dark(#52586f,#a9b0c8);--card:light-dark(#ffffff,#161e34);--line:light-dark(#e6e2d6,#2a3452);--blue:light-dark(#1d4ed8,#7d9dff);--blue-ink:light-dark(#ffffff,#0e1424);--blue-soft:light-dark(#e6edff,#1a274d);--coral:light-dark(#e34b22,#ff8463);--coral-soft:light-dark(#ffe8df,#3b2120);--sun:light-dark(#ffd23f,#ffd23f);--sun-soft:light-dark(#fff4cf,#2e2915);--ok:light-dark(#11805a,#4fd19b);--ok-soft:light-dark(#dcf5ea,#12352a);--hero:light-dark(#ffd84d,#18213d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.2vw,42px)}h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em}a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+section{padding:clamp(56px,8vw,96px) 0;scroll-margin-top:64px}
+.lead{font-size:18px;color:var(--mute);max-width:68ch}
+button,input,textarea,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.blue{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.small{font-size:13px;color:var(--mute)}
+html{scroll-behavior:smooth;scroll-padding-top:72px}pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.links a:hover{background:var(--blue-soft)}
+.xp{flex:none;padding:6px 12px;border-radius:999px;background:var(--sun);color:#14182b;font-weight:800;font-size:14px;white-space:nowrap}
+@media(max-width:760px){.logo span{display:none}.links a{padding:8px 8px;font-size:14px}}
+</style>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#gioi-thieu"><i>AI</i><span>AI SMART STUDENT</span></a>
+  <div class="links">
+    <a href="#hieu-ai">Hiểu AI</a><a href="#hoc-cung-ai">Học cùng AI</a><a href="#trach-nhiem">Trách nhiệm</a><a href="#thu-thach">Thử thách</a><a href="#tu-danh-gia">Tự đánh giá</a><a href="#ikigai">Hướng nghiệp</a><a href="#goc-chia-se">Chia sẻ</a>
+  </div>
+  <span class="xp" id="xp" title="Điểm kinh nghiệm của bạn">0 XP</span>
+</div></nav>
+
+<style>
+.hero{background:var(--hero);padding:clamp(40px,6vw,72px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(36px,5.6vw,58px);color:light-dark(#14182b,#fff)}
+.hero p{font-size:18px;color:light-dark(#2c2f40,#c9d0e6);max-width:52ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 clamp(32px,5vw,64px)}
+.hero .btn.ghost{border-color:light-dark(#14182b,#fff);color:light-dark(#14182b,#fff)}
+.pillars{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.pillars span{padding:6px 12px;border-radius:999px;background:light-dark(#fff8dc,#232d50);font-size:14px;font-weight:600}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:560px;margin:0 auto}}
+</style>
+<header class="hero" id="gioi-thieu"><div class="wrap">
+  <div>
+    <h1>Làm chủ AI, giữ vững tư duy của chính mình</h1>
+    <p>Không gian học tập giúp học sinh THPT hiểu AI hoạt động ra sao, biết khi nào nên tin và khi nào cần kiểm chứng, dùng AI đúng mục đích để học tốt hơn và khám phá con đường nghề nghiệp phù hợp.</p>
+    <div class="pillars"><span>Nhận thức đúng</span><span>Tư duy phản biện</span><span>Kiểm chứng thông tin</span><span>An toàn & trách nhiệm</span></div>
+    <div class="cta"><a class="btn blue" href="#lo-trinh" style="text-decoration:none">Bắt đầu lộ trình</a><a class="btn ghost" href="#thu-thach" style="text-decoration:none">Vào thử thách</a></div>
+  </div>
+  <svg viewBox="0 0 560 420" role="img" aria-label="Minh họa: học sinh trò chuyện với AI và dùng kính lúp kiểm chứng câu trả lời">
+    <rect x="40" y="40" width="400" height="380" rx="26" fill="light-dark(#ffffff,#0e1424)" style="fill:var(--card)"/>
+    <rect x="40" y="40" width="400" height="58" rx="26" fill="#1d4ed8"/><rect x="40" y="72" width="400" height="26" fill="#1d4ed8"/>
+    <circle cx="80" cy="69" r="15" fill="#ffd23f"/><text x="80" y="74" text-anchor="middle" font-size="13" font-weight="800" fill="#14182b" font-family="Be Vietnam Pro">AI</text>
+    <text x="106" y="75" font-size="16" font-weight="700" fill="#fff" font-family="Be Vietnam Pro">Chatbot AI</text>
+    <rect x="200" y="122" width="214" height="54" rx="16" fill="#1d4ed8"/>
+    <text x="216" y="146" font-size="13.5" fill="#fff" font-family="Be Vietnam Pro">Vì sao bầu trời có</text><text x="216" y="164" font-size="13.5" fill="#fff" font-family="Be Vietnam Pro">màu xanh?</text>
+    <rect x="66" y="194" width="270" height="104" rx="16" style="fill:var(--blue-soft)"/>
+    <text x="82" y="220" font-size="13.5" style="fill:var(--ink)" font-family="Be Vietnam Pro">Ánh sáng xanh bị tán xạ mạnh</text>
+    <text x="82" y="239" font-size="13.5" style="fill:var(--ink)" font-family="Be Vietnam Pro">hơn khi đi qua khí quyển...</text>
+    <rect x="82" y="252" width="190" height="24" rx="6" fill="#ffd23f" opacity=".85"/>
+    <text x="90" y="269" font-size="13" font-weight="700" fill="#14182b" font-family="Be Vietnam Pro">Nguồn: cần kiểm chứng</text>
+    <rect x="66" y="316" width="196" height="40" rx="14" style="fill:var(--sun-soft)"/>
+    <text x="82" y="341" font-size="13" font-weight="600" style="fill:var(--ink)" font-family="Be Vietnam Pro">Em thử tự giải thích trước?</text>
+    <rect x="66" y="374" width="348" height="30" rx="15" fill="none" style="stroke:var(--line)" stroke-width="2"/>
+    <text x="84" y="394" font-size="13" style="fill:var(--mute)" font-family="Be Vietnam Pro">Đặt câu hỏi của bạn...</text>
+    <g transform="translate(372 196)">
+      <circle cx="60" cy="60" r="62" fill="#e34b22"/>
+      <circle cx="60" cy="60" r="38" fill="#fff" opacity=".95"/><circle cx="60" cy="60" r="38" fill="none" stroke="#14182b" stroke-width="7"/>
+      <path d="M44 61l11 11 21-24" fill="none" stroke="#11805a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="86" y="88" width="18" height="52" rx="8" transform="rotate(-45 95 114)" fill="#14182b"/>
+    </g>
+    <g fill="#1d4ed8"><circle cx="486" cy="60" r="7"/><circle cx="530" cy="104" r="5"/><circle cx="470" cy="128" r="5"/></g>
+    <path d="M486 60L530 104M486 60L470 128M530 104L470 128" stroke="#1d4ed8" stroke-width="2.5"/>
+    <rect x="0" y="20" width="26" height="26" rx="7" fill="#e34b22" transform="rotate(14 13 33)"/>
+  </svg>
+</div></header>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;text-align:left;min-height:40px}
+.chip:hover{border-color:var(--blue)}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.road a{display:flex;flex-direction:column;gap:4px;padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);text-decoration:none;color:var(--ink);transition:transform .2s}
+.road a:hover{transform:translateY(-3px)}
+.road .num{font-size:40px;font-weight:800;line-height:1.1;color:var(--c)}
+.road b{font-size:19px;line-height:1.25}.road em{font-style:normal;font-weight:600;font-size:14px;color:var(--c)}
+.road span:last-child{font-size:14px;color:var(--mute);margin-top:4px}
+.mod{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.mod .num{font-size:15px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.mod span:last-child{font-weight:600;color:var(--mute)}
+#hoc-cung-ai{background:var(--bg)}#trach-nhiem{background:var(--ok-soft)}
+.pr{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--blue-soft);font-size:14px}
+.pr q{flex:1;font-style:italic}
+.copy{flex:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;cursor:pointer;min-height:32px}
+</style>
+<section id="lo-trinh"><div class="wrap">
+  <h2>Lộ trình làm chủ AI</h2>
+  <p class="lead">Năm chặng: hiểu đúng bản chất, học cách dùng hiệu quả, dùng có trách nhiệm, luyện tập qua thử thách, rồi tự nhìn lại để thay đổi thói quen.</p>
+  <div class="road">
+    <a href="#hieu-ai" style="--c:#1d4ed8"><span class="num">01</span><b>Hiểu về AI</b><em>Kiến thức và nhận thức</em><span>AI là gì, hoạt động ra sao và vì sao có thể sai một cách tự tin.</span></a>
+    <a href="#hoc-cung-ai" style="--c:#e34b22"><span class="num">02</span><b>Học cùng AI</b><em>Kỹ năng sử dụng AI</em><span>Cách để AI giúp bạn học, kiểm chứng thông tin, viết prompt tốt.</span></a>
+    <a href="#trach-nhiem" style="--c:#11805a"><span class="num">03</span><b>AI có trách nhiệm</b><em>An toàn và đạo đức số</em><span>Quyền riêng tư, liêm chính học thuật, deepfake và bản quyền.</span></a>
+    <a href="#thu-thach" style="--c:#b7791f"><span class="num">04</span><b>Thử thách AI</b><em>Game và tình huống</em><span>Đố vui thật hay ảo, thám tử kiểm chứng, xử lý tình huống.</span></a>
+    <a href="#tu-danh-gia" style="--c:#0e7490"><span class="num">05</span><b>Tự đánh giá và thay đổi</b><em>Nhìn lại và hành động</em><span>Đo thói quen dùng AI và lập kế hoạch thay đổi trong 7 ngày.</span></a>
+  </div>
+</div></section>
+
+<style>
+#hieu-ai{background:var(--blue-soft)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:8px 0 20px;scrollbar-width:thin}
+.tabs button{flex:none;border:2px solid transparent;background:var(--card);border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{border-color:var(--blue);color:var(--blue)}
+.lesson{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.lesson{grid-template-columns:1fr}}
+.keys{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.keys li{padding:12px 14px;border-radius:12px;background:var(--bg);border-left:4px solid var(--blue)}
+.bars .row{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
+.bars .track{height:22px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bars .fill{height:100%;background:var(--blue);border-radius:6px;transition:width .35s}
+.bars .row.pick .fill{background:var(--coral)}
+.steps{display:grid;gap:10px;counter-reset:s}
+.steps div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px;border-radius:14px;background:var(--bg)}
+.steps b.n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--sun);color:#14182b;font-size:18px}
+.ladder .lv{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.ladder .lv span.bar{height:38px;border-radius:10px;display:flex;align-items:center;padding:0 12px;font-weight:700;font-size:14px;color:#14182b}
+input[type=range]{width:100%;accent-color:var(--blue);min-height:32px}
+</style>
+<section id="hieu-ai"><div class="wrap">
+  <div class="mod"><span class="num">01</span><span>Kiến thức và nhận thức</span></div>
+  <h2>Hiểu về AI</h2>
+  <p class="lead">Ba chủ đề ngắn, mỗi chủ đề khoảng 3 phút đọc. Hiểu cơ chế giúp bạn biết vì sao AI giỏi ở việc này nhưng lại sai ở việc khác.</p>
+  <div class="tabs" role="tablist" id="tabs1"></div>
+  <div class="card" id="lesson1" role="tabpanel"></div>
+</div></section>
+
+<section id="hoc-cung-ai"><div class="wrap">
+  <div class="mod"><span class="num">02</span><span>Kỹ năng sử dụng AI</span></div>
+  <h2>Học cùng AI</h2>
+  <p class="lead">AI hữu ích nhất khi nó giúp bạn suy nghĩ, không phải suy nghĩ thay bạn. Học cách đặt câu hỏi, kiểm chứng câu trả lời và viết prompt rõ ràng.</p>
+  <div class="tabs" role="tablist" id="tabs2"></div>
+  <div class="card" id="lesson2" role="tabpanel"></div>
+  <div style="height:24px"></div>
+    <div class="card pl" id="promptlab">
+      <div class="ch-head"><h3 style="margin:0">Phòng thí nghiệm prompt</h3><span class="tag" id="pl-score">0/5 thành phần</span></div>
+      <p class="small" style="margin:0">Một prompt tốt có 5 phần. Điền vào để xem prompt hoàn chỉnh, rồi sao chép để dùng với công cụ AI bạn được phép sử dụng.</p>
+      <div class="meter"><div id="pl-meter" style="width:0"></div></div>
+      <div class="plg"><div><label for="pl-role">1. Vai trò: AI đóng vai ai?</label><input id="pl-role" placeholder="Ví dụ: gia sư Vật lý kiên nhẫn">
+      <label for="pl-ctx">2. Bối cảnh: bạn là ai, đang học gì?</label><input id="pl-ctx" placeholder="Ví dụ: em học lớp 10, chưa hiểu định luật II Newton">
+      <label for="pl-task">3. Nhiệm vụ: cần AI làm gì?</label><input id="pl-task" placeholder="Ví dụ: giải thích bằng 2 ví dụ đời thường">
+      </div><div><label for="pl-fmt">4. Định dạng: trình bày thế nào?</label><input id="pl-fmt" placeholder="Ví dụ: dưới 150 từ, có gạch đầu dòng">
+      <label for="pl-self">5. Tự học: AI giúp bạn tự nghĩ ra sao?</label><input id="pl-self" placeholder="Ví dụ: cuối cùng hỏi em 1 câu để kiểm tra">
+      <div class="preview" id="pl-out"></div>
+      </div></div><div class="row-btn"><button class="btn blue" id="pl-send">Sao chép prompt</button><button class="btn ghost" id="pl-ex">Điền ví dụ</button></div>
+    </div>
+</div></section>
+
+<section id="trach-nhiem"><div class="wrap">
+  <div class="mod"><span class="num">03</span><span>An toàn và đạo đức số</span></div>
+  <h2>AI có trách nhiệm</h2>
+  <p class="lead">Dùng AI an toàn cho bản thân, trung thực trong học tập và tôn trọng người khác trên không gian mạng.</p>
+  <div class="tabs" role="tablist" id="tabs3"></div>
+  <div class="card" id="lesson3" role="tabpanel"></div>
+</div></section>
+
+<style>
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.ch-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.tag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--coral-soft);color:var(--coral);white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.badge{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;opacity:.5}
+.badge.on{opacity:1;border-color:var(--sun);background:var(--sun-soft)}
+.badge i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;background:var(--line)}
+.badge.on i{background:var(--sun);color:#14182b}
+.qbox{min-height:120px;padding:20px;border-radius:16px;background:var(--blue-soft);font-size:18px;font-weight:600;display:flex;align-items:center;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fb{padding:12px 14px;border-radius:12px;margin-top:12px;font-size:15px}
+.fb.good{background:var(--ok-soft)}.fb.bad{background:var(--coral-soft)}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}.meter div{height:100%;background:var(--blue);transition:width .3s}
+.para span.s{cursor:pointer;padding:2px 3px;border-radius:5px;transition:background .2s;line-height:1.9}
+.para span.s:hover{background:var(--sun-soft)}
+.para span.s.flag{background:var(--coral-soft);outline:2px solid var(--coral)}
+.para span.s.right{background:var(--ok-soft);outline:2px solid var(--ok)}
+.para span.s.miss{outline:2px dashed var(--coral)}
+.para{padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.explain{margin:12px 0 0;padding-left:18px;font-size:15px}.explain li{margin-bottom:6px}
+.scen{padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-weight:600;min-height:90px;margin:12px 0}
+#promptlab .plg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}@media(max-width:760px){#promptlab .plg{grid-template-columns:1fr}}
+.pl label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+.pl input,.pl textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.preview{white-space:pre-wrap;padding:14px;border-radius:12px;background:var(--blue-soft);font-size:15px;margin-top:12px;min-height:60px}
+.row-btn{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>
+<section id="thu-thach"><div class="wrap">
+  <div class="mod"><span class="num">04</span><span>Game và tình huống</span></div>
+  <h2>Thử thách AI</h2>
+  <p class="lead">Ba hoạt động rèn kỹ năng phân biệt, kiểm chứng và lựa chọn cách dùng AI đúng đắn. Hoàn thành các hoạt động trên toàn trang để nhận XP và mở khóa huy hiệu.</p>
+  <div class="badges" id="badges"></div>
+  <div class="ch-grid">
+
+    <div class="card" id="quiz">
+      <div class="ch-head"><h3 style="margin:0">Thật hay ảo?</h3><span class="tag" id="qz-count">Câu 1/10</span></div>
+      <p class="small" style="margin:0">Nhận định nào về AI là đúng, nhận định nào là ngộ nhận?</p>
+      <div class="meter"><div id="qz-meter" style="width:0"></div></div>
+      <div class="qbox" id="qz-q"></div>
+      <div class="two"><button class="btn blue" id="qz-t">Thật</button><button class="btn ghost" id="qz-f">Ảo</button></div>
+      <div id="qz-fb"></div>
+      <div class="row-btn"><button class="btn ghost" id="qz-next" hidden>Câu tiếp theo</button></div>
+    </div>
+
+    <div class="card" id="detective">
+      <div class="ch-head"><h3 style="margin:0">Thám tử kiểm chứng</h3><span class="tag" id="dt-round">Vòng 1/2</span></div>
+      <p class="small">Đây là một câu trả lời “do AI viết”. Bấm vào các câu sai, lỗi thời hoặc bịa nguồn, rồi bấm Kiểm tra.</p>
+      <div class="para" id="dt-para"></div>
+      <div class="row-btn"><button class="btn blue" id="dt-check">Kiểm tra</button><button class="btn ghost" id="dt-next" hidden>Vòng tiếp theo</button></div>
+      <div id="dt-fb"></div>
+    </div>
+
+    <div class="card" id="purpose">
+      <div class="ch-head"><h3 style="margin:0">Dùng AI đúng mục đích?</h3><span class="tag" id="pp-count">1/8</span></div>
+      <p class="small" style="margin:0">Mỗi tình huống là cách dùng hợp lý, hay cần điều chỉnh?</p>
+      <div class="scen" id="pp-s"></div>
+      <div class="two"><button class="btn blue" id="pp-ok">Hợp lý</button><button class="btn ghost" id="pp-no">Cần điều chỉnh</button></div>
+      <div id="pp-fb"></div>
+      <div class="row-btn"><button class="btn ghost" id="pp-next" hidden>Tình huống tiếp</button></div>
+    </div>
+  </div>
+</div></section>
+
+
+
+<style>
+#tu-danh-gia{background:var(--sun-soft)}
+.sa{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.sa{grid-template-columns:1fr}}
+.sa fieldset{border:0;padding:0;margin:0 0 18px}
+.sa legend{font-weight:700;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:6px;cursor:pointer;font-size:15px}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.opt input{margin-top:5px;accent-color:var(--blue)}
+.result{position:sticky;top:84px}
+#plan-opts .chip[aria-pressed=true]{background:var(--blue);color:var(--blue-ink);border-color:var(--blue)}
+.t7r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.t7r:first-child{margin-top:16px}
+.t7d{display:flex;flex-wrap:wrap;gap:6px}
+.t7d label{position:relative;cursor:pointer}
+.t7d input{position:absolute;opacity:0;inset:0}
+.t7d span{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:700}
+.t7d input:checked+span{background:var(--ok);border-color:var(--ok);color:#fff}
+.t7d input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+@media(max-width:700px){.t7r{grid-template-columns:1fr}}
+.lvl{font-size:30px;font-weight:800;margin:4px 0 8px}
+.gauge{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 16px}
+.gauge div{height:12px;border-radius:6px;background:var(--line)}
+.gauge div.on{background:var(--blue)}
+</style>
+<section id="tu-danh-gia"><div class="wrap">
+  <div class="mod"><span class="num">05</span><span>Nhìn lại và hành động</span></div>
+  <h2>Tự đánh giá và thay đổi</h2>
+  <p class="lead">Sáu câu hỏi về thói quen thực tế, không có điểm “đậu, rớt”. Sau đó, chọn những thay đổi nhỏ và theo dõi chúng trong 7 ngày.</p>
+  <div class="sa">
+    <form id="sa-form"></form>
+    <div class="card result" id="sa-res" aria-live="polite"></div>
+  </div>
+  <div class="card" id="plan" style="margin-top:28px">
+    <h3 style="font-size:24px">Kế hoạch thay đổi 7 ngày</h3>
+    <p class="small" style="margin-bottom:12px">Chọn tối đa 3 cam kết phù hợp với bạn, rồi đánh dấu mỗi ngày bạn thực hiện được. Tiến độ được lưu trên trình duyệt của bạn.</p>
+    <div class="chips" id="plan-opts"></div>
+    <div id="plan-track"></div>
+    <div id="plan-sum" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<style>
+.ik{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:960px){.ik{grid-template-columns:1fr}}
+.ik svg{width:100%;max-width:520px;display:block;margin:0 auto}
+.ik-sets{display:grid;gap:14px}
+.ik-set{border-radius:16px;padding:16px;border:1px solid var(--line);background:var(--card)}
+.ik-set h3{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:4px}
+.ik-set h3 i{width:14px;height:14px;border-radius:50%;flex:none}
+.ik-set .chips{margin-top:10px}
+.ik-set .chip{padding:6px 12px;min-height:36px;font-size:14px}
+.ik-set .chip[aria-pressed=true]{color:#14182b;font-weight:700}
+.add{display:flex;gap:6px;margin-top:8px}
+.add input{flex:1;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px;min-height:40px}
+.add button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.careers{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.career{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.career h3{font-size:17px;margin-bottom:6px}
+.dots{display:flex;gap:5px;margin-bottom:8px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.career p{font-size:14px;color:var(--mute);margin:0}
+.ai-out{margin-top:16px;padding:18px;border-radius:16px;background:var(--blue-soft);font-size:15px}
+</style>
+<section id="ikigai"><div class="wrap">
+  <h2>Hướng nghiệp với Ikigai</h2>
+  <p class="lead">Ikigai là giao điểm của bốn câu hỏi: bạn yêu thích gì, giỏi gì, thế giới cần gì và điều gì có thể mang lại thu nhập. Chọn hoặc tự thêm ít nhất một ý ở mỗi vòng để xem gợi ý nghề nghiệp. Đây là điểm khởi đầu để suy nghĩ, không phải kết luận.</p>
+  <div class="ik">
+    <div class="card" style="position:sticky;top:84px">
+      <svg viewBox="0 0 400 400" id="ik-svg" role="img" aria-label="Sơ đồ Ikigai bốn vòng tròn"></svg>
+      <p class="small" id="ik-hint" style="text-align:center;margin:8px 0 0"></p>
+    </div>
+    <div class="ik-sets" id="ik-sets"></div>
+  </div>
+  <div id="ik-result"></div>
+</div></section>
+
+<style>
+#goc-chia-se{background:var(--blue-soft)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:start}
+@media(max-width:960px){.sh{grid-template-columns:1fr}}
+.composer{position:sticky;top:84px}
+@media(max-width:960px){.composer{position:static}}
+.composer label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+.composer input[type=file]{padding:8px;min-height:44px;font-size:14px}
+.p-video{display:block;width:100%;max-height:520px;margin-top:12px;border-radius:12px;background:#000}
+.p-yt{position:relative;aspect-ratio:16/9;margin-top:12px;border-radius:12px;overflow:hidden;background:#000}.p-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.post.pending{border:2px dashed var(--sun)}.p-pend{font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;background:var(--sun-soft);margin-bottom:10px}
+.p-act .approve{background:var(--ok);border-color:var(--ok);color:#fff}
+.composer input:not([type=checkbox]):not([type=file]),.composer select,.composer textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px;min-height:44px}
+.composer textarea{min-height:130px;resize:vertical}
+.composer .chk{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;margin-top:14px;cursor:pointer}
+.composer .chk input{width:20px;height:20px;min-height:0;accent-color:var(--blue)}
+.note{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--sun-soft);margin-top:12px}
+.note.err{background:var(--coral-soft)}.note.ok{background:var(--ok-soft)}
+.feed-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.feed-bar .chips .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.feed-bar select{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);min-height:40px}
+#feed{display:grid;gap:14px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.p-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:8px}
+.p-head b{color:var(--ink)}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#14182b;flex:none}
+.p-title{font-size:19px;font-weight:700;margin:0 0 6px;overflow-wrap:anywhere}
+.p-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.p-ai{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--sun-soft)}
+.p-link{display:block;margin-top:8px;font-size:14px;overflow-wrap:anywhere}
+.p-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.p-act button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;cursor:pointer;min-height:38px}
+.p-act button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.p-act .del{margin-left:auto;color:var(--coral)}
+.p-cmts{margin-top:12px}
+.c-item{padding:10px 12px;border-radius:12px;background:var(--bg);margin-bottom:8px;font-size:15px;overflow-wrap:anywhere}
+.c-item .c-meta{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.c-item .c-del{border:0;background:none;color:var(--coral);cursor:pointer;font-size:13px;margin-left:auto;padding:4px}
+.c-form{display:flex;gap:8px}
+.c-form input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px;min-height:44px}
+.c-form button{min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--blue);color:var(--blue-ink);font-weight:700;cursor:pointer}
+.empty{padding:32px;text-align:center;border:2px dashed var(--line);border-radius:18px;color:var(--mute)}
+</style>
+<section id="goc-chia-se"><div class="wrap">
+  <h2>Góc chia sẻ</h2>
+  <p class="lead">Nơi mọi người đăng sản phẩm học tập, kinh nghiệm dùng AI, prompt hay hoặc câu hỏi để cùng thảo luận. Ai cũng đăng được, không cần tài khoản. Có thể đăng kèm video hoặc link YouTube.</p>
+  <div class="sh">
+    <form class="card composer" id="composer" novalidate>
+      <h3>Đăng bài mới</h3>
+      <label for="c-alias">Tên hiển thị</label><input id="c-alias" maxlength="40" placeholder="Ví dụ: Minh Anh 11A2">
+      <label for="c-cat">Chủ đề</label><select id="c-cat"></select>
+      <label for="c-title">Tiêu đề</label><input id="c-title" maxlength="120" placeholder="Tóm tắt bài viết trong một câu">
+      <label for="c-body">Nội dung</label><textarea id="c-body" maxlength="3000" placeholder="Chia sẻ sản phẩm, kinh nghiệm hoặc câu hỏi của bạn..."></textarea>
+      <label for="c-link">Liên kết hoặc video YouTube (không bắt buộc)</label><input id="c-link" type="url" placeholder="https://youtube.com/... hoặc https://...">
+      <div id="c-vwrap" hidden><label for="c-video">Tải video lên (không bắt buộc)</label><input id="c-video" type="file" accept="video/mp4,video/webm,video/quicktime">
+      <p class="small" style="margin:6px 0 0">MP4, WebM hoặc MOV, tối đa <span id="c-vmax">50</span> MB. Chỉ đăng video bạn tự quay hoặc được phép chia sẻ; không quay người khác khi chưa được đồng ý.</p><p class="small" id="c-vinfo" style="margin:4px 0 0;font-weight:600"></p>
+      <div class="meter" id="c-prog" hidden><div style="width:0"></div></div></div>
+      <label class="chk"><input type="checkbox" id="c-ai">Bài này có dùng AI hỗ trợ</label>
+      <div id="c-ai-wrap" hidden><label for="c-ai-note">Bạn đã dùng AI vào việc gì?</label><input id="c-ai-note" maxlength="150" placeholder="Ví dụ: góp ý bố cục, kiểm tra chính tả"></div>
+      <div class="row-btn"><button class="btn blue" id="c-send" type="submit">Đăng bài</button></div>
+      <div id="c-msg"></div>
+      <p class="small" style="margin:14px 0 0">Nội quy: tôn trọng mọi người; không đăng số điện thoại, địa chỉ, ảnh giấy tờ; ghi rõ khi có dùng AI. Quản trị viên có thể gỡ bài vi phạm. <span id="c-rule"></span></p>
+    </form>
+    <div>
+      <div class="feed-bar"><div class="chips" id="f-cats"></div>
+        <label class="small" for="f-sort" style="position:absolute;left:-9999px">Sắp xếp</label>
+        <select id="f-sort"><option value="new">Mới nhất</option><option value="top">Nhiều lượt thích</option></select></div>
+      <div id="f-status" class="note">Đang tải bài viết...</div>
+      <div id="feed"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:var(--bg);padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer p{margin:0;opacity:.8;font-size:14px;max-width:70ch}
+footer button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
+form[hidden],div[hidden]{display:none!important}
+</style>
+<footer><div class="wrap">
+  <div><strong>AI SMART STUDENT</strong><p>Học cùng AI một cách an toàn, sáng tạo và có trách nhiệm. Mọi gợi ý của AI và của công cụ hướng nghiệp chỉ mang tính tham khảo: hãy trao đổi thêm với thầy cô, gia đình và chuyên viên tư vấn.</p></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button id="reset">Xóa tiến độ trên máy này</button><button id="adm-btn">Quản trị</button>
+  <form id="adm-form" hidden style="display:flex;gap:6px"><input id="adm-key" type="password" placeholder="Mã quản trị" aria-label="Mã quản trị" style="padding:8px 10px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;font-size:16px;min-height:40px"><button>Vào</button></form>
+  <span id="adm-msg" style="font-size:14px;opacity:.85"></span></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('ass_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ass_'+k,JSON.stringify(v))}catch(e){}}};
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#+\s*(.*)$/gm,'<b>$1</b>').replace(/^\s*[-*]\s+/gm,'• ').replace(/\n/g,'<br>');
+
+/* ---------- XP & huy hiệu ---------- */
+let prog=store.get('prog',{xp:0,done:{},badges:{}});
+const BADGES=[{k:'quiz',i:'TH',n:'Người phân biệt'},{k:'det',i:'TT',n:'Thám tử kiểm chứng'},{k:'pp',i:'MĐ',n:'Dùng đúng mục đích'},{k:'pl',i:'PR',n:'Kiến trúc sư prompt'},{k:'ik',i:'IK',n:'Người khám phá bản thân'},{k:'post',i:'CS',n:'Người chia sẻ'},{k:'plan',i:'TĐ',n:'Người thay đổi'}];
+function renderXP(){$('#xp').textContent=prog.xp+' XP';$('#badges').innerHTML=BADGES.map(b=>`<div class="badge ${prog.badges[b.k]?'on':''}"><i>${b.i}</i>${b.n}</div>`).join('')}
+function award(key,n){if(prog.done[key])return;prog.done[key]=1;prog.xp+=n;store.set('prog',prog);renderXP()}
+function badge(k){if(prog.badges[k])return;prog.badges[k]=1;prog.xp+=30;store.set('prog',prog);renderXP()}
+renderXP();
+$('#reset').onclick=()=>{prog={xp:0,done:{},badges:{}};store.set('prog',prog);store.set('ik',null);store.set('sa',null);store.set('plan',null);location.reload()};
+
+/* ---------- Bài học ---------- */
+const MODS=[[{t:'AI là gì?',h:'AI là công cụ nhận diện quy luật, không phải một bộ óc',p:['Trí tuệ nhân tạo (AI) là các hệ thống máy tính học quy luật từ rất nhiều dữ liệu để dự đoán, phân loại hoặc tạo ra nội dung mới. Chatbot như ChatGPT, Gemini hay Claude thuộc nhóm <b>AI tạo sinh</b>: chúng tạo ra văn bản, hình ảnh, âm thanh.','AI không có cảm xúc, không có ý định và không “biết” theo nghĩa của con người. Nó rất giỏi tạo ra câu trả lời <i>nghe hợp lý</i>, nhưng nghe hợp lý chưa chắc đã đúng.'],k:['AI mạnh ở: tóm tắt, giải thích theo nhiều cách, gợi ý ý tưởng, luyện tập ngôn ngữ.','AI yếu ở: sự kiện mới, số liệu chính xác, trích dẫn nguồn, các phán đoán đạo đức.','Bạn là người chịu trách nhiệm cuối cùng về những gì mình dùng và nộp.']},{t:'AI tạo sinh hoạt động ra sao?',demo:'nextword',h:'Mô hình ngôn ngữ đoán từ tiếp theo',p:['Mô hình ngôn ngữ lớn đọc đoạn văn trước đó rồi tính xác suất cho từ tiếp theo, chọn một từ, rồi lặp lại hàng trăm lần. Câu trả lời dài chỉ là chuỗi những lần “đoán” như vậy.','Thanh <b>độ sáng tạo</b> (temperature) bên cạnh điều chỉnh mức “liều” khi chọn từ: thấp thì an toàn, lặp lại; cao thì đa dạng nhưng dễ ra từ lạ. Hãy thử kéo thanh và bấm cho AI chọn từ.'],k:['AI không tra cứu sự thật mỗi lần trả lời: nó chọn từ có xác suất phù hợp.','Vì thế cùng một câu hỏi có thể cho câu trả lời khác nhau.']},{t:'Ảo giác & thiên kiến',h:'Khi AI tự tin nhưng sai',p:['<b>Ảo giác (hallucination)</b> là khi AI tạo ra thông tin sai nhưng trình bày rất trôi chảy: bịa tên sách, số liệu, trích dẫn, đường link hoặc sự kiện lịch sử.','<b>Thiên kiến (bias)</b> xuất hiện khi dữ liệu huấn luyện lệch về một nhóm, một nền văn hóa hay một quan điểm. AI có thể lặp lại định kiến về giới, vùng miền, nghề nghiệp mà không “cố ý”.'],k:['Dấu hiệu cần nghi ngờ: số liệu quá tròn, nguồn không tìm thấy, giọng quá chắc chắn.','Thông tin có thể đã cũ: ví dụ từ 1/7/2025 Việt Nam sắp xếp còn 34 đơn vị hành chính cấp tỉnh, nhưng AI cũ vẫn có thể nói 63.','Hỏi lại: “Bạn chắc chắn bao nhiêu? Mình kiểm chứng điều này ở đâu?”']}],[{t:'Học hiệu quả cùng AI',h:'5 cách để AI giúp bạn học, không học thay bạn',steps:[['Giải thích lại','Đọc SGK trước, sau đó nhờ AI giải thích phần còn mơ hồ theo cách khác.','Em đã đọc phần [khái niệm] trong SGK nhưng chưa hiểu chỗ [điểm chưa hiểu]. Hãy giải thích bằng một ví dụ đời thường, dưới 150 từ.'],['Tạo câu hỏi ôn tập','Nhờ AI ra câu hỏi, tự làm rồi đối chiếu với SGK.','Hãy tạo 5 câu hỏi trắc nghiệm về [chủ đề] cho học sinh lớp [lớp]. Chưa cho đáp án, đợi em trả lời xong mới chấm.'],['Phản biện bài làm','Nhờ AI chỉ ra điểm yếu, bạn tự sửa.','Đây là đoạn văn em tự viết: [dán đoạn văn]. Hãy chỉ ra 3 điểm yếu trong lập luận và gợi ý hướng sửa, đừng viết lại hộ em.'],['Lập kế hoạch học','AI giúp chia nhỏ mục tiêu thành lịch cụ thể.','Em còn [số] tuần trước kỳ thi môn [môn], mỗi ngày học được [số] phút. Hãy chia thành kế hoạch theo tuần, có ngày ôn tập lại.'],['Luyện ngoại ngữ','Dùng AI làm bạn hội thoại kiên nhẫn.','Hãy đóng vai người bản xứ và trò chuyện với em bằng tiếng Anh về chủ đề [chủ đề]. Sau mỗi câu của em, sửa lỗi ngắn gọn.']],k:['Nguyên tắc: tự làm trước, hỏi AI sau, kiểm chứng cuối cùng.','Thay phần trong ngoặc vuông bằng thông tin của bạn, nhưng không đưa thông tin cá nhân.']},{t:'Kiểm chứng thông tin',h:'Bốn bước trước khi tin và chia sẻ',steps:[['Dừng lại','Đừng sao chép ngay. Hỏi: thông tin này có quan trọng với bài của mình không? Nó có gây cảm xúc mạnh không?'],['Truy nguồn','Tìm nguồn gốc: ai nói, nói ở đâu, khi nào. Ưu tiên SGK, cổng thông tin chính phủ (.gov.vn), tổ chức khoa học, báo chí chính thống.'],['Đối chiếu','So sánh với ít nhất 2 nguồn độc lập. Nếu chỉ AI nói mà không nguồn nào xác nhận, hãy coi là chưa đúng.'],['Kết luận & ghi nguồn','Quyết định dùng hay không, ghi rõ nguồn đã kiểm chứng. Nếu còn nghi ngờ, hỏi thầy cô.']]}],[{t:'An toàn & quyền riêng tư',h:'Những gì bạn nhập vào có thể được lưu lại',p:['Nhiều dịch vụ AI lưu cuộc trò chuyện để cải thiện sản phẩm. Hãy coi chatbot như một nơi công cộng: không nói điều bạn không muốn người lạ biết.','Cẩn thận với ảnh và video giả mạo (deepfake), tin nhắn lừa đảo dùng giọng nói giả của người quen. Khi có yêu cầu chuyển tiền hay gửi mã OTP, luôn xác minh qua một kênh khác.'],k:['Không nhập: số căn cước, mật khẩu, mã OTP, địa chỉ nhà, ảnh giấy tờ, thông tin của bạn bè.','Kiểm tra độ tuổi tối thiểu và cài đặt quyền riêng tư của mỗi ứng dụng.','Gặp nội dung khiến bạn lo lắng, hãy nói với người lớn tin cậy.']},{t:'Liêm chính học thuật',demo:'ladder',h:'Dùng AI minh bạch, đúng mức thầy cô cho phép',p:['Dùng AI không phải gian lận, <b>giấu việc dùng AI</b> hoặc nộp sản phẩm của AI như của mình mới là vấn đề. Mỗi bài tập có thể cho phép một mức dùng AI khác nhau, hãy hỏi rõ trước khi làm.','Cách ghi chú gợi ý: “Em đã dùng [công cụ] để [việc gì], sau đó em tự [kiểm chứng/chỉnh sửa gì].”'],k:[]},{t:'Đạo đức số',h:'Dùng AI mà không làm tổn thương người khác',p:['AI có thể tạo ảnh, giọng nói và video giả rất giống thật. Tạo hoặc chia sẻ nội dung giả mạo về bạn bè, thầy cô hay người nổi tiếng, kể cả “cho vui”, có thể gây tổn thương thật và vi phạm pháp luật.','Sản phẩm do AI tạo có thể dựa trên tác phẩm của người khác. Hãy tôn trọng bản quyền, ghi rõ nội dung nào do AI tạo và không nhận là sáng tác hoàn toàn của mình.'],k:['Trước khi đăng nội dung do AI tạo, tự hỏi: Đã ghi rõ là AI tạo chưa? Có làm ai bị hiểu lầm hay xúc phạm không? Có dùng hình ảnh, giọng nói của người khác khi chưa được đồng ý không?','Nếu bạn hoặc bạn bè bị làm giả hình ảnh: lưu lại bằng chứng, không chia sẻ tiếp, báo với người lớn tin cậy và báo cáo cho nền tảng.','Nhận ra thiên kiến: khi AI đưa ra nhận xét về giới, vùng miền hay nghề nghiệp, hãy đặt câu hỏi thay vì chấp nhận ngay.']}]];
+const WORDS=[['sữa',2.6],['nước lọc',2.3],['cà phê',1.6],['trà',1.4],['nước cam',1.0],['mây',-1.5]];
+let temp=1;
+function probs(){const ex=WORDS.map(([,l])=>Math.exp(l/temp));const s=ex.reduce((a,b)=>a+b,0);return ex.map(x=>x/s)}
+function drawBars(pick){const p=probs();$('#bars').innerHTML=WORDS.map(([w],i)=>`<div class="row ${pick===i?'pick':''}"><span>${w}</span><div class="track"><div class="fill" style="width:${(p[i]*100).toFixed(1)}%"></div></div><span>${Math.round(p[i]*100)}%</span></div>`).join('')}
+function mountLessons(m){
+  const list=MODS[m],tabs=$('#tabs'+(m+1)),panel=$('#lesson'+(m+1));let cur=0;
+  const renderTabs=()=>{tabs.innerHTML=list.map((l,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}">${l.t}</button>`).join('')};
+  function render(){
+    const L=list[cur];let side='';
+    if(L.demo==='nextword')side=`<div class="card" style="background:var(--bg)"><p style="font-weight:700;margin-bottom:6px">Buổi sáng, em thường uống một cốc ___</p><div class="bars" id="bars"></div><label for="temp" class="small">Độ sáng tạo: <b id="tv">1.0</b></label><input type="range" id="temp" min="0.2" max="2.5" step="0.1" value="1"><div class="row-btn"><button class="btn blue" id="gen" type="button">Cho AI chọn từ</button></div><p id="genout" style="margin:10px 0 0;font-weight:600"></p></div>`;
+    else if(L.demo==='ladder'){const lv=[['1','Không dùng AI',30,'var(--line)'],['2','Lên ý tưởng, dàn ý',50,'#ffe48a'],['3','Góp ý, chỉnh sửa bài tự viết',70,'#ffd23f'],['4','Cùng AI làm, có đánh giá phản biện',85,'#ffb85c'],['5','Khám phá sáng tạo với AI',100,'#ff9a6b']];side=`<div><p style="font-weight:700">Thang 5 mức dùng AI trong bài tập</p><div class="ladder">${lv.map(([n,t,w,c])=>`<div class="lv"><b style="width:22px">${n}</b><span class="bar" style="width:${w}%;background:${c}">${t}</span></div>`).join('')}</div><p class="small">Thầy cô quy định mức nào, bạn dùng trong giới hạn đó và ghi chú rõ ràng.</p></div>`}
+    const body=L.steps?`<div class="steps">${L.steps.map((s,i)=>`<div><b class="n">${i+1}</b><span><b>${s[0]}.</b> ${s[1]}${s[2]?`<span class="pr"><q>${esc(s[2])}</q><button type="button" class="copy" data-t="${esc(s[2])}">Sao chép</button></span>`:''}</span></div>`).join('')}</div>`:L.p.map(x=>`<p>${x}</p>`).join('');
+    const keys=L.k&&L.k.length?`<ul class="keys">${L.k.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+    panel.innerHTML=`<div class="lesson"><div><h3 style="font-size:24px">${L.h}</h3>${body}</div><div>${side}${side&&keys?'<div style="height:16px"></div>':''}${keys}</div></div>`;
+    if(L.demo==='nextword'){drawBars();$('#temp').oninput=e=>{temp=+e.target.value;$('#tv').textContent=temp.toFixed(1);drawBars()};$('#gen').onclick=()=>{const p=probs();let r=Math.random(),i=0;while(i<p.length-1&&(r-=p[i])>0)i++;drawBars(i);$('#genout').textContent='AI chọn: “'+WORDS[i][0]+'”'+(i===WORDS.length-1?'. Câu vô lý! Độ sáng tạo cao làm từ hiếm xuất hiện.':'');award('nextword',5)}}
+  }
+  tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;renderTabs();render();award('lesson'+m+'-'+cur,5)};
+  renderTabs();render();
+}
+[0,1,2].forEach(mountLessons);
+async function copyText(btn,t){try{await navigator.clipboard.writeText(t);btn.textContent='Đã chép'}catch(e){btn.textContent='Hãy bôi đen để chép'}setTimeout(()=>{if(btn.isConnected)btn.textContent=btn.dataset.l||'Sao chép'},2000)}
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(b)copyText(b,b.dataset.t)});
+
+/* ---------- Thật hay ảo ---------- */
+const QZ=[['AI như chatbot “hiểu” và “biết” mọi thứ giống con người.',0,'Chatbot dự đoán chuỗi từ dựa trên quy luật trong dữ liệu. Nó không có hiểu biết hay trải nghiệm như con người.'],
+['AI có thể bịa ra trích dẫn, tên sách hoặc nghiên cứu trông rất thật.',1,'Đây là hiện tượng “ảo giác”. Luôn tìm lại nguồn gốc trước khi dùng một trích dẫn.'],
+['Nếu AI trả lời rất tự tin thì câu trả lời đó đáng tin.',0,'Giọng văn tự tin không phản ánh độ chính xác. AI có thể sai một cách trôi chảy.'],
+['Dữ liệu huấn luyện có thiên kiến có thể khiến AI đưa ra câu trả lời thiên lệch.',1,'AI học từ dữ liệu của con người, nên có thể lặp lại định kiến có sẵn trong đó.'],
+['Nhập số điện thoại, địa chỉ nhà vào chatbot là hoàn toàn an toàn.',0,'Cuộc trò chuyện có thể được lưu trữ. Hãy giữ thông tin cá nhân của bạn và người khác.'],
+['Nhờ AI giải thích một khái niệm khó theo nhiều cách khác nhau là cách học hiệu quả.',1,'Đây là thế mạnh của AI. Sau đó hãy tự giải thích lại để chắc mình đã hiểu.'],
+['Ảnh, video do AI tạo ra luôn dễ nhận ra bằng mắt thường.',0,'Deepfake ngày càng chân thực. Hãy kiểm tra nguồn đăng tải và đối chiếu với kênh chính thống.'],
+['Nộp bài do AI viết mà không ghi rõ có thể vi phạm liêm chính học thuật.',1,'Minh bạch là nguyên tắc cốt lõi. Hãy ghi chú bạn đã dùng AI vào việc gì.'],
+['Mọi chatbot AI đều luôn cập nhật thông tin mới nhất theo thời gian thực.',0,'Nhiều mô hình có “mốc kiến thức” và không tự cập nhật. Thông tin mới cần kiểm chứng thêm.'],
+['Hỏi lại cùng một câu, AI có thể đưa ra câu trả lời khác.',1,'Vì AI chọn từ theo xác suất, câu trả lời có thể thay đổi giữa các lần hỏi.']];
+let qi=0,qs=0,qa=false;
+function qzShow(){if(qi>=QZ.length){$('#qz-q').textContent=`Bạn đúng ${qs}/${QZ.length} câu. ${qs>=8?'Xuất sắc, bạn đã có nhận thức rất vững về AI!':'Hãy xem lại phần “Hiểu đúng AI” rồi thử lần nữa.'}`;$('#qz-count').textContent='Hoàn thành';$('#qz-t').hidden=$('#qz-f').hidden=true;$('#qz-next').hidden=false;$('#qz-next').textContent='Chơi lại';$('#qz-fb').innerHTML='';award('quiz',20);if(qs>=7)badge('quiz');return}
+  qa=false;$('#qz-t').hidden=$('#qz-f').hidden=false;$('#qz-q').textContent=QZ[qi][0];$('#qz-count').textContent=`Câu ${qi+1}/${QZ.length}`;$('#qz-meter').style.width=(qi/QZ.length*100)+'%';$('#qz-fb').innerHTML='';$('#qz-next').hidden=true;$('#qz-next').textContent='Câu tiếp theo'}
+function qzAns(v){if(qa)return;qa=true;const ok=v===QZ[qi][1];if(ok)qs++;$('#qz-fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Chính xác!':'Chưa đúng.'}</b> Đây là nhận định <b>${QZ[qi][1]?'thật':'ảo'}</b>. ${QZ[qi][2]}</div>`;$('#qz-next').hidden=false}
+$('#qz-t').onclick=()=>qzAns(1);$('#qz-f').onclick=()=>qzAns(0);
+$('#qz-next').onclick=()=>{if(qi>=QZ.length){qi=0;qs=0}else qi++;qzShow()};
+qzShow();
+
+/* ---------- Thám tử ---------- */
+const DT=[[['Ánh sáng Mặt Trời mất khoảng 8 phút để đến Trái Đất.',0],['Mặt Trăng tự phát ra ánh sáng giống như Mặt Trời.',1,'Sai: Mặt Trăng phản xạ ánh sáng Mặt Trời.'],['Ở áp suất 1 atm, nước tinh khiết sôi ở 100°C.',0],['Theo một nghiên cứu của Đại học Harvard năm 2021, học sinh dùng AI có điểm số tăng 300%.',1,'Nguồn bịa: con số giật gân, không có tên nghiên cứu cụ thể, không tìm thấy bài báo gốc.'],['Vạn Lý Trường Thành có thể nhìn thấy bằng mắt thường từ Mặt Trăng.',1,'Ngộ nhận phổ biến: các phi hành gia xác nhận không thể thấy bằng mắt thường.'],['Lực hấp dẫn khiến các vật rơi về phía Trái Đất.',0]],
+[['Truyện Kiều là tác phẩm của đại thi hào Nguyễn Du.',0],['Việt Nam hiện có 63 tỉnh, thành phố trực thuộc trung ương.',1,'Lỗi thời: từ 1/7/2025, Việt Nam sắp xếp còn 34 đơn vị hành chính cấp tỉnh.'],['Sông Mê Kông chảy qua sáu quốc gia.',0],['Chiến thắng Điện Biên Phủ diễn ra năm 1975.',1,'Sai: Chiến thắng Điện Biên Phủ năm 1954. Năm 1975 là năm thống nhất đất nước.'],['Theo khảo sát của UNESCO năm 2023, 97% học sinh Việt Nam dùng AI mỗi ngày.',1,'Số liệu bịa: gắn tên một tổ chức uy tín để tạo vẻ đáng tin. Cần tìm báo cáo gốc.'],['Fansipan là đỉnh núi cao nhất Việt Nam.',0]]];
+let dr=0,dSel=new Set(),dDone=false,dTotal=0;
+function dtShow(){dSel.clear();dDone=false;$('#dt-round').textContent=`Vòng ${dr+1}/${DT.length}`;$('#dt-para').innerHTML=DT[dr].map((s,i)=>`<span class="s" role="button" tabindex="0" data-i="${i}">${s[0]}</span> `).join('');$('#dt-fb').innerHTML='';$('#dt-next').hidden=true;$('#dt-check').hidden=false}
+function dtToggle(el){if(dDone||!el)return;const i=+el.dataset.i;dSel.has(i)?dSel.delete(i):dSel.add(i);el.classList.toggle('flag')}
+$('#dt-para').onclick=e=>dtToggle(e.target.closest('.s'));
+$('#dt-para').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dtToggle(e.target.closest('.s'))}};
+$('#dt-check').onclick=()=>{dDone=true;let hit=0,wrong=0;const R=DT[dr];
+  document.querySelectorAll('#dt-para .s').forEach(el=>{const i=+el.dataset.i,bad=R[i][1];el.classList.remove('flag');if(bad&&dSel.has(i)){el.classList.add('right');hit++}else if(bad)el.classList.add('miss');else if(dSel.has(i)){el.classList.add('flag');wrong++}});
+  const nb=R.filter(s=>s[1]).length;dTotal+=hit;
+  $('#dt-fb').innerHTML=`<div class="fb ${hit===nb&&!wrong?'good':'bad'}"><b>Bạn phát hiện ${hit}/${nb} lỗi${wrong?`, đánh dấu nhầm ${wrong} câu đúng`:''}.</b><ul class="explain">${R.filter(s=>s[1]).map(s=>`<li>${s[2]}</li>`).join('')}</ul></div>`;
+  $('#dt-check').hidden=true;$('#dt-next').hidden=false;$('#dt-next').textContent=dr<DT.length-1?'Vòng tiếp theo':'Chơi lại';
+  if(dr===DT.length-1){award('det',25);if(dTotal>=5)badge('det')}};
+$('#dt-next').onclick=()=>{dr=dr<DT.length-1?dr+1:0;if(dr===0)dTotal=0;dtShow()};
+dtShow();
+
+/* ---------- Đúng mục đích ---------- */
+const PP=[['Sau khi đọc SGK, Minh nhờ AI giải thích lại định luật Newton bằng ví dụ đi xe đạp.',1,'Hợp lý: AI hỗ trợ hiểu bài sau khi bạn đã tự học trước.'],
+['Lan chép nguyên bài văn nghị luận AI viết để nộp, không ghi chú gì.',0,'Cần điều chỉnh: đây là nộp sản phẩm không phải của mình. Hãy tự viết, dùng AI để góp ý nếu được phép, và ghi chú rõ.'],
+['Huy nhờ AI tạo 10 câu hỏi ôn tập chương Hóa hữu cơ rồi tự làm và đối chiếu SGK.',1,'Hợp lý: AI giúp tạo bài luyện tập, bạn vẫn là người tự làm và kiểm chứng.'],
+['Trong lúc làm bài kiểm tra trực tuyến, Nam hỏi AI đáp án từng câu.',0,'Cần điều chỉnh: đây là gian lận thi cử và làm mất đi giá trị của việc đánh giá.'],
+['Mai nhờ AI góp ý bố cục bài thuyết trình, rồi tự quyết định sửa những gì.',1,'Hợp lý: bạn giữ quyền quyết định, AI chỉ là người góp ý.'],
+['Tuấn đưa ngay số liệu AI cung cấp vào bài nghiên cứu khoa học mà không kiểm tra.',0,'Cần điều chỉnh: số liệu từ AI phải được đối chiếu với nguồn gốc đáng tin cậy.'],
+['Hà gửi ảnh căn cước của mẹ lên chatbot để nhờ điền hồ sơ.',0,'Cần điều chỉnh: không chia sẻ giấy tờ tùy thân và thông tin của người khác với chatbot.'],
+['Khoa dùng AI để luyện hội thoại tiếng Anh 15 phút mỗi tối.',1,'Hợp lý: AI là bạn luyện tập kiên nhẫn. Hãy kết hợp với giáo viên để sửa phát âm.']];
+let pi=0,ps=0,pa=false;
+function ppShow(){if(pi>=PP.length){$('#pp-s').textContent=`Bạn đánh giá đúng ${ps}/${PP.length} tình huống. ${ps>=7?'Bạn đã biết cách dùng AI có mục đích!':'Hãy suy nghĩ thêm: việc này giúp mình học, hay làm thay mình học?'}`;$('#pp-count').textContent='Hoàn thành';$('#pp-ok').hidden=$('#pp-no').hidden=true;$('#pp-fb').innerHTML='';$('#pp-next').hidden=false;$('#pp-next').textContent='Chơi lại';award('pp',20);if(ps>=6)badge('pp');return}
+  pa=false;$('#pp-ok').hidden=$('#pp-no').hidden=false;$('#pp-s').textContent=PP[pi][0];$('#pp-count').textContent=`${pi+1}/${PP.length}`;$('#pp-fb').innerHTML='';$('#pp-next').hidden=true;$('#pp-next').textContent='Tình huống tiếp'}
+function ppAns(v){if(pa)return;pa=true;const ok=v===PP[pi][1];if(ok)ps++;$('#pp-fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Đúng!':'Chưa đúng.'}</b> ${PP[pi][2]}</div>`;$('#pp-next').hidden=false}
+$('#pp-ok').onclick=()=>ppAns(1);$('#pp-no').onclick=()=>ppAns(0);
+$('#pp-next').onclick=()=>{if(pi>=PP.length){pi=0;ps=0}else pi++;ppShow()};
+ppShow();
+
+/* ---------- Prompt lab ---------- */
+const PF=['pl-role','pl-ctx','pl-task','pl-fmt','pl-self'];
+function plBuild(){const v=PF.map(id=>$('#'+id).value.trim());const n=v.filter(Boolean).length;
+  $('#pl-score').textContent=n+'/5 thành phần';$('#pl-meter').style.width=n*20+'%';
+  const parts=[v[0]&&'Hãy đóng vai '+v[0]+'.',v[1]&&'Bối cảnh: '+v[1]+'.',v[2]&&'Nhiệm vụ: '+v[2]+'.',v[3]&&'Trình bày: '+v[3]+'.',v[4]&&'Để em tự học: '+v[4]+'.'].filter(Boolean);
+  $('#pl-out').textContent=parts.length?parts.join('\n'):'Prompt của bạn sẽ hiện ở đây.';
+  if(n===5){award('pl',20);badge('pl')}return parts.join('\n')}
+PF.forEach(id=>$('#'+id).addEventListener('input',plBuild));
+$('#pl-ex').onclick=()=>{['một gia sư Sinh học kiên nhẫn','em học lớp 11, đang ôn phần quang hợp nhưng hay nhầm pha sáng và pha tối','so sánh hai pha bằng một ví dụ ví như nhà máy','dưới 150 từ, có gạch đầu dòng','cuối cùng hỏi em 2 câu để kiểm tra, chưa cho đáp án'].forEach((t,i)=>$('#'+PF[i]).value=t);plBuild()};
+$('#pl-send').dataset.l='Sao chép prompt';$('#pl-send').onclick=()=>{const p=plBuild();if(!p){$('#pl-out').textContent='Hãy điền ít nhất một thành phần trước khi sao chép.';return}copyText($('#pl-send'),p)};
+plBuild();
+
+/* ---------- Tự đánh giá ---------- */
+const SA=[['Khi AI đưa ra một số liệu, bạn thường:',['Dùng luôn, vì AI thường đúng','Thỉnh thoảng kiểm tra lại','Luôn đối chiếu với ít nhất một nguồn uy tín']],
+['Khi gặp bài tập khó:',['Hỏi AI đáp án ngay','Tự thử một lúc rồi hỏi đáp án','Tự làm trước, nhờ AI gợi ý hướng hoặc kiểm tra cách làm']],
+['Về thông tin cá nhân khi dùng chatbot:',['Không để ý lắm','Tránh chia sẻ số điện thoại, địa chỉ','Không chia sẻ dữ liệu của mình và người khác, có kiểm tra cài đặt quyền riêng tư']],
+['Khi nộp bài có dùng AI:',['Không đề cập','Chỉ nói khi thầy cô hỏi','Ghi rõ đã dùng AI vào việc gì, theo quy định của lớp']],
+['Thời gian và mục đích dùng AI:',['Dùng cho hầu hết mọi việc, kể cả việc tự làm được','Dùng khá nhiều, chưa có kế hoạch','Dùng có mục đích, biết khi nào nên tự làm']],
+['Khi câu trả lời của AI khác với SGK:',['Tin AI','Tin SGK và bỏ qua','Tìm hiểu vì sao khác, đối chiếu nguồn và hỏi thầy cô']]];
+const saAns=store.get('sa',null)||{};
+$('#sa-form').innerHTML=SA.map(([q,o],i)=>`<fieldset><legend>${i+1}. ${q}</legend>${o.map((t,j)=>`<label class="opt"><input type="radio" name="s${i}" value="${j}" ${saAns[i]===j?'checked':''}>${t}</label>`).join('')}</fieldset>`).join('');
+const TIPS=[['Thử kiểm chứng ít nhất một thông tin quan trọng mỗi ngày.','Áp dụng quy tắc “tự làm 15 phút trước khi hỏi AI”.','Đọc lại phần An toàn & quyền riêng tư.'],['Thêm câu “nguồn nào?” vào thói quen hỏi AI.','Ghi chú việc dùng AI trong mỗi bài tập.','Nhờ AI gợi ý hướng làm thay vì hỏi đáp án.'],['Chia sẻ cách dùng AI hiệu quả với bạn bè.','Thử dùng AI cho dự án sáng tạo, nhưng vẫn giữ tiếng nói của riêng mình.','Tìm hiểu nghề nghiệp đang thay đổi nhờ AI ở phần Hướng nghiệp.']];
+function saRender(){const n=Object.keys(saAns).length,s=Object.values(saAns).reduce((a,b)=>a+b,0);
+  if(n<SA.length){$('#sa-res').innerHTML=`<p class="small" style="margin:0">Đã trả lời ${n}/${SA.length} câu</p><div class="meter"><div style="width:${n/SA.length*100}%"></div></div><p style="margin:14px 0 0">Trả lời đủ các câu để xem mức độ làm chủ AI và gợi ý điều chỉnh.</p>`;return}
+  const L=s<=5?0:s<=9?1:2,names=['Người dùng thụ động','Người dùng có ý thức','Người làm chủ AI'],desc=['Bạn đang để AI dẫn dắt nhiều hơn bạn dẫn dắt AI. Thay đổi nhỏ mỗi ngày sẽ tạo khác biệt lớn.','Bạn đã có nền tảng tốt. Hãy biến việc kiểm chứng và minh bạch thành thói quen cố định.','Bạn dùng AI chủ động, có trách nhiệm và giữ vững tư duy độc lập. Tiếp tục nhé!'];
+  $('#sa-res').innerHTML=`<p class="small" style="margin:0">Kết quả: ${s}/12 điểm</p><div class="lvl">${names[L]}</div><div class="gauge">${[0,1,2].map(i=>`<div class="${i<=L?'on':''}"></div>`).join('')}</div><p>${desc[L]}</p><p style="font-weight:700;margin-bottom:6px">Thử ngay tuần này:</p><ul class="keys">${TIPS[L].map(t=>`<li>${t}</li>`).join('')}</ul>`;award('sa',15)}
+$('#sa-form').onchange=e=>{const m=e.target.name.match(/s(\d)/);if(!m)return;saAns[+m[1]]=+e.target.value;store.set('sa',saAns);saRender()};
+saRender();
+
+/* ---------- Kế hoạch 7 ngày ---------- */
+const COMMITS=['Tự làm ít nhất 15 phút trước khi hỏi AI','Kiểm chứng ít nhất 1 thông tin AI đưa ra mỗi ngày','Ghi chú rõ việc dùng AI trong bài tập','Không nhập thông tin cá nhân vào chatbot','Hỏi AI “vì sao” thay vì chỉ hỏi đáp án','Dùng AI tạo câu hỏi ôn tập rồi tự làm','Giới hạn thời gian dùng AI để giải trí','Chia sẻ một mẹo dùng AI an toàn với bạn bè'];
+let plan=store.get('plan',null)||{sel:[],done:{}};
+function planOpts(){$('#plan-opts').innerHTML=COMMITS.map((c,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${plan.sel.includes(i)}">${c}</button>`).join('')}
+function planTrack(){$('#plan-track').innerHTML=plan.sel.length?plan.sel.map(i=>`<div class="t7r"><b>${COMMITS[i]}</b><div class="t7d">${[0,1,2,3,4,5,6].map(d=>`<label><input type="checkbox" data-i="${i}" data-d="${d}" aria-label="Ngày ${d+1}: ${COMMITS[i]}" ${(plan.done[i]||[])[d]?'checked':''}><span>N${d+1}</span></label>`).join('')}</div></div>`).join(''):'<p class="small" style="margin:16px 0 0">Bạn chưa chọn cam kết nào.</p>';planSum()}
+function planSum(){if(!plan.sel.length){$('#plan-sum').innerHTML='';return}
+  const total=plan.sel.length*7,n=plan.sel.reduce((a,i)=>a+(plan.done[i]||[]).filter(Boolean).length,0);
+  $('#plan-sum').innerHTML=`<p style="margin:16px 0 6px;font-weight:700">Đã thực hiện ${n}/${total} lượt (${Math.round(n/total*100)}%)</p><div class="meter"><div style="width:${n/total*100}%"></div></div>${n===total?'<div class="fb good"><b>Tuyệt vời!</b> Bạn đã giữ trọn cam kết 7 ngày. Hãy làm lại bài tự đánh giá để xem mình đã thay đổi thế nào.</div>':''}`;
+  if(n===total)badge('plan')}
+$('#plan-opts').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i,k=plan.sel.indexOf(i);
+  if(k<0){if(plan.sel.length>=3){$('#plan-sum').innerHTML='<div class="fb bad">Bạn chỉ nên chọn tối đa 3 cam kết để dễ duy trì. Bỏ chọn một cam kết trước khi thêm.</div>';return}plan.sel.push(i)}else plan.sel.splice(k,1);
+  store.set('plan',plan);planOpts();planTrack()};
+$('#plan-track').onchange=e=>{const c=e.target;if(!c.dataset||c.dataset.d==null)return;const i=c.dataset.i,d=+c.dataset.d;const a=plan.done[i]||(plan.done[i]=[]);a[d]=c.checked;store.set('plan',plan);if(c.checked)award('plan'+i+'-'+d,3);planSum()};
+planOpts();planTrack();
+
+/* ---------- Ikigai ---------- */
+const IK=[{k:'love',n:'Điều bạn yêu thích',c:'#ff8a65',o:[['Vẽ & thiết kế','art'],['Công nghệ, máy tính','tech'],['Giúp đỡ người khác','care'],['Viết, kể chuyện','lang'],['Thiên nhiên, môi trường','nature'],['Kinh doanh, buôn bán','biz'],['Khoa học, thí nghiệm','sci'],['Âm nhạc, biểu diễn','perf'],['Thể thao, vận động','sport'],['Tìm hiểu xã hội, con người','social'],['Lắp ráp, chế tạo','build'],['Ngoại ngữ, văn hóa','lang']]},
+{k:'good',n:'Điều bạn giỏi',c:'#5b8cff',o:[['Toán, tư duy logic','math'],['Giao tiếp, thuyết trình','comm'],['Sáng tạo ý tưởng','creative'],['Tỉ mỉ, cẩn thận','detail'],['Dẫn dắt nhóm','lead'],['Lắng nghe, thấu cảm','care'],['Viết, diễn đạt','lang'],['Sinh học, Hóa học','sci'],['Khéo tay, kỹ thuật','build'],['Phân tích dữ liệu','data'],['Vẽ, dựng hình','art'],['Rèn luyện thể chất','sport']]},
+{k:'need',n:'Điều thế giới cần',c:'#3cc48f',o:[['Chăm sóc sức khỏe','health'],['Bảo vệ môi trường','nature'],['Giáo dục chất lượng','edu'],['An toàn trên không gian mạng','tech'],['Chuyển đổi số','data'],['Năng lượng sạch','build'],['Kết nối cộng đồng','social'],['Nông nghiệp bền vững','nature'],['Sức khỏe tinh thần','care'],['Đô thị, hạ tầng','build'],['Giữ gìn văn hóa, bản sắc','art'],['Phát triển kinh tế','biz']]},
+{k:'paid',n:'Điều có thể mang lại thu nhập',c:'#ffc233',o:[['Lập trình, phát triển phần mềm','tech'],['Dịch vụ y tế','health'],['Giảng dạy, đào tạo','edu'],['Thiết kế, sáng tạo','art'],['Marketing, truyền thông','comm'],['Kỹ thuật, sản xuất','build'],['Phân tích dữ liệu, tài chính','data'],['Tư vấn, hỗ trợ con người','care'],['Nội dung số','creative'],['Nghiên cứu khoa học','sci'],['Quản lý, khởi nghiệp','biz'],['Thể thao, giải trí','perf']]}];
+const CAR=[['Kỹ sư phần mềm',['tech','math','creative','detail'],'AI viết hộ đoạn mã lặp lại; con người thiết kế hệ thống, hiểu người dùng và chịu trách nhiệm về chất lượng.'],
+['Kỹ sư AI, nhà khoa học dữ liệu',['tech','data','math','sci'],'Nhu cầu tăng nhanh; cần nền tảng Toán, Thống kê và hiểu biết về đạo đức AI.'],
+['Chuyên gia an ninh mạng',['tech','detail','math'],'AI giúp phát hiện tấn công, nhưng kẻ xấu cũng dùng AI, nên cần chuyên gia có tư duy phản biện.'],
+['Nhà thiết kế UX/UI',['art','creative','tech','care'],'AI tạo phác thảo nhanh; giá trị nằm ở việc thấu hiểu người dùng và ra quyết định thiết kế.'],
+['Họa sĩ minh họa, thiết kế đồ họa',['art','creative'],'Công cụ AI thay đổi quy trình; phong cách riêng và ý tưởng gốc càng trở nên quý.'],
+['Bác sĩ',['health','sci','care','detail'],'AI hỗ trợ đọc phim, gợi ý chẩn đoán; bác sĩ vẫn quyết định và đồng hành cùng bệnh nhân.'],
+['Điều dưỡng',['health','care'],'Khó tự động hóa vì cần sự chăm sóc trực tiếp và thấu cảm; AI giảm bớt việc giấy tờ.'],
+['Dược sĩ',['health','sci','detail'],'AI hỗ trợ tra cứu tương tác thuốc; dược sĩ tư vấn và kiểm soát an toàn.'],
+['Chuyên viên tâm lý học đường',['care','social','comm','edu'],'Nhu cầu chăm sóc sức khỏe tinh thần tăng; kết nối con người là điều AI không thay thế được.'],
+['Giáo viên',['edu','comm','care','lang'],'AI giúp cá nhân hóa bài học; giáo viên truyền cảm hứng và dạy cách tư duy.'],
+['Nhà báo, biên tập viên',['lang','social','comm'],'Kiểm chứng thông tin trở thành kỹ năng cốt lõi khi nội dung AI tràn lan.'],
+['Nhà sáng tạo nội dung số',['creative','lang','art','comm'],'AI hỗ trợ dựng, biên tập; cá tính và sự trung thực tạo nên niềm tin của khán giả.'],
+['Chuyên viên marketing số',['biz','comm','creative','data'],'AI phân tích khách hàng và tạo nội dung nháp; con người định hướng chiến lược và thương hiệu.'],
+['Kỹ sư môi trường',['nature','sci','build'],'AI dự báo ô nhiễm, thiên tai; kỹ sư thiết kế giải pháp thực tế tại hiện trường.'],
+['Kỹ sư năng lượng tái tạo',['nature','build','math'],'Ngành đang mở rộng mạnh; AI giúp tối ưu vận hành lưới điện và trang trại điện mặt trời, gió.'],
+['Kiến trúc sư',['art','build','math','creative'],'AI tạo nhanh phương án; kiến trúc sư cân bằng thẩm mỹ, công năng và văn hóa địa phương.'],
+['Kỹ sư xây dựng',['build','math','detail'],'Mô hình số và AI hỗ trợ tính toán; trách nhiệm an toàn công trình vẫn thuộc về con người.'],
+['Kỹ sư nông nghiệp công nghệ cao',['nature','tech','sci'],'Cảm biến và AI giúp canh tác chính xác; cần người hiểu cả cây trồng lẫn công nghệ.'],
+['Nhà nghiên cứu khoa học',['sci','math','detail','data'],'AI tăng tốc phân tích và mô phỏng; đặt câu hỏi đúng và thiết kế thí nghiệm vẫn là việc của nhà khoa học.'],
+['Quản trị kinh doanh, khởi nghiệp',['biz','lead','comm'],'AI giúp làm nhiều việc với ít người hơn; khả năng ra quyết định và dẫn dắt đội nhóm rất quan trọng.'],
+['Chuyên viên phân tích tài chính',['math','data','biz','detail'],'AI xử lý số liệu; chuyên viên diễn giải, đánh giá rủi ro và tư vấn.'],
+['Biên phiên dịch, ngoại giao',['lang','social','comm'],'Dịch máy xử lý văn bản thông thường; con người đảm nhận ngữ cảnh văn hóa, đàm phán, văn chương.'],
+['Huấn luyện viên, chuyên gia thể thao',['sport','care','lead'],'AI phân tích chuyển động và số liệu thi đấu; huấn luyện viên tạo động lực và chiến thuật.'],
+['Quản lý văn hóa, du lịch',['social','art','lang','comm'],'Trải nghiệm thực tế và câu chuyện bản địa là thế mạnh khó thay thế.'],
+['Nhạc sĩ, nghệ sĩ biểu diễn',['perf','art','creative'],'AI tạo nhạc nền dễ dàng; trình diễn trực tiếp và dấu ấn cá nhân càng có giá trị.'],
+['Luật sư',['social','lang','comm','detail'],'AI tra cứu văn bản nhanh nhưng có thể bịa án lệ; luật sư phải kiểm chứng và lập luận.'],
+['Kỹ sư robot, cơ điện tử',['build','tech','math'],'Robot và tự động hóa phát triển mạnh trong sản xuất; cần người thiết kế, lập trình, bảo trì.']];
+let ik=store.get('ik',null)||{love:[],good:[],need:[],paid:[]};
+const tagOf=(set,name)=>{const o=IK.find(s=>s.k===set).o.find(x=>x[0]===name);return o?o[1]:null};
+function ikRenderSets(){$('#ik-sets').innerHTML=IK.map(s=>{const sel=ik[s.k],custom=sel.filter(n=>!s.o.some(o=>o[0]===n));return `<div class="ik-set"><h3><i style="background:${s.c}"></i>${s.n}</h3><span class="small">Đã chọn ${sel.length}</span><div class="chips">${s.o.concat(custom.map(n=>[n,null])).map(([n])=>`<button type="button" class="chip" data-s="${s.k}" data-n="${esc(n)}" aria-pressed="${sel.includes(n)}" style="${sel.includes(n)?`background:${s.c};border-color:${s.c}`:''}">${esc(n)}</button>`).join('')}</div><form class="add" data-s="${s.k}"><input placeholder="Tự thêm ý của bạn" maxlength="40" aria-label="Thêm vào ${s.n}"><button>Thêm</button></form></div>`}).join('')}
+$('#ik-sets').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const a=ik[b.dataset.s],n=b.dataset.n,i=a.indexOf(n);i<0?a.push(n):a.splice(i,1);ikSave()};
+$('#ik-sets').onsubmit=e=>{e.preventDefault();const f=e.target,v=f.querySelector('input').value.trim();if(v&&!ik[f.dataset.s].includes(v))ik[f.dataset.s].push(v);ikSave()};
+function ikSave(){store.set('ik',ik);ikRenderSets();ikDraw();ikResult()}
+function ikDraw(){const P=[[150,150],[250,150],[150,250],[250,250]],L=[[95,92],[305,92],[95,318],[305,318]];
+  const filled=IK.map(s=>ik[s.k].length>0),all=filled.every(Boolean);
+  $('#ik-svg').innerHTML=IK.map((s,i)=>`<circle cx="${P[i][0]}" cy="${P[i][1]}" r="108" fill="${s.c}" fill-opacity="${filled[i]?.42:.14}" stroke="${s.c}" stroke-width="2"/>`).join('')+
+  IK.map((s,i)=>`<text x="${L[i][0]}" y="${L[i][1]}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="Be Vietnam Pro">${['Yêu thích','Giỏi','Thế giới cần','Thu nhập'][i]}</text><text x="${L[i][0]}" y="${L[i][1]+18}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7" font-family="Be Vietnam Pro">${ik[s.k].length} ý</text>`).join('')+
+  `<text x="200" y="146" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="Be Vietnam Pro">Đam mê</text><text x="200" y="262" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="Be Vietnam Pro">Nghề nghiệp</text><text x="138" y="204" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="Be Vietnam Pro">Sứ mệnh</text><text x="262" y="204" text-anchor="middle" font-size="11.5" fill="currentColor" font-family="Be Vietnam Pro">Chuyên môn</text>`+
+  `<circle cx="200" cy="200" r="${all?26:18}" fill="${all?'#14182b':'none'}" stroke="currentColor" stroke-width="2" stroke-dasharray="${all?0:4}"/><text x="200" y="205" text-anchor="middle" font-size="12" font-weight="800" fill="${all?'#ffd23f':'currentColor'}" font-family="Be Vietnam Pro">IKIGAI</text>`;
+  $('#ik-svg').style.color='var(--ink)';
+  const left=IK.filter((s,i)=>!filled[i]).map(s=>s.n.toLowerCase());
+  $('#ik-hint').textContent=all?'Đủ bốn vòng! Xem gợi ý nghề nghiệp bên dưới.':'Còn thiếu: '+left.join(', ')+'.'}
+function ikResult(){
+  const filled=IK.every(s=>ik[s.k].length);
+  if(!filled){$('#ik-result').innerHTML='';return}
+  const tags=IK.map(s=>new Set(ik[s.k].map(n=>tagOf(s.k,n)).filter(Boolean)));
+  const scored=CAR.map(([n,t,note])=>{const hits=tags.map(S=>t.filter(x=>S.has(x)).length);const circles=hits.filter(h=>h>0).length;return{n,note,hits,score:circles*3+hits.reduce((a,b)=>a+b,0)}}).sort((a,b)=>b.score-a.score).slice(0,6).filter(c=>c.score>0);
+  award('ik',25);badge('ik');
+  $('#ik-result').innerHTML=`<h3 style="margin-top:36px;font-size:24px">Những hướng nghề nghiệp đáng khám phá</h3><p class="small">Chấm tròn màu cho biết nghề đó khớp với vòng nào trong Ikigai của bạn. Kết quả dựa trên các lựa chọn có sẵn; những ý bạn tự thêm là gợi ý để bạn tự suy ngẫm hoặc trao đổi với thầy cô, gia đình.</p>
+  <div class="careers">${scored.length?scored.map(c=>`<div class="career"><div class="dots">${IK.map((s,i)=>`<i style="${c.hits[i]?`background:${s.c}`:''}" title="${s.n}"></i>`).join('')}</div><h3>${c.n}</h3><p><b>AI và nghề này:</b> ${c.note}</p></div>`).join(''):'<p>Chưa tìm được nghề phù hợp từ các lựa chọn có sẵn. Hãy thử chọn thêm ý ở các vòng.</p>'}</div>`;
+}
+ikRenderSets();ikDraw();ikResult();
+
+/* ---------- Kết nối máy chủ ---------- */
+let DEV=store.get('dev','');
+if(!/^[a-f0-9]{32}$/.test(DEV)){const a=new Uint8Array(16);crypto.getRandomValues(a);DEV=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');store.set('dev',DEV)}
+let ADMIN=store.get('admin','');
+const hdrs=()=>{const h={'x-device':DEV};if(ADMIN)h['x-admin-key']=ADMIN;return h};
+async function api(path,opt={}){
+  if(location.protocol==='file:')throw {msg:'Bạn đang mở file index.html trực tiếp trên máy, nên chưa có máy chủ. Góc chia sẻ chỉ chạy sau khi đưa web lên Cloudflare Pages (xem README.md).'};
+  let r;try{r=await fetch('/api/'+path,{...opt,headers:{'content-type':'application/json',...hdrs()}})}catch(e){throw {msg:'Không kết nối được máy chủ. Hãy kiểm tra mạng.'}}
+  let d=null;try{d=await r.json()}catch(e){}
+  if(!d)throw {status:r.status,msg:'Không tìm thấy máy chủ của web (đường dẫn /api). Hãy kiểm tra thư mục functions đã được tải lên đúng vị trí và web đang chạy trên Cloudflare Pages.'};
+  if(!r.ok)throw {status:r.status,msg:d.error||'Máy chủ đang gặp sự cố, bạn thử lại sau nhé.'};
+  return d}
+function uploadVideo(file,onProg){return new Promise((res,rej)=>{
+  const x=new XMLHttpRequest();x.open('POST','/api/upload');const h=hdrs();for(const k in h)x.setRequestHeader(k,h[k]);x.setRequestHeader('content-type',file.type);
+  x.upload.onprogress=e=>{if(e.lengthComputable)onProg(e.loaded/e.total)};
+  x.onload=()=>{let d=null;try{d=JSON.parse(x.responseText)}catch(e){}if(x.status>=200&&x.status<300&&d&&d.key)res(d.key);else rej({msg:(d&&d.error)||(x.status===413?'Video quá lớn.':'Không tải được video lên, hãy thử lại.')})};
+  x.onerror=()=>rej({msg:'Mất kết nối khi tải video, hãy thử lại.'});x.send(file)})}
+
+/* ---------- Góc chia sẻ ---------- */
+const CATS=['Sản phẩm học tập','Kinh nghiệm dùng AI','Prompt hay','Câu hỏi thảo luận','Hướng nghiệp'];
+const CAT_C=['#5b8cff','#ff8a65','#ffc233','#3cc48f','#c08bff'];
+$('#c-cat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+let amOwner=false,loaded=false,FEED=[],CFG={upload:false,maxMB:50,approval:true};
+const cards=new Map(),openC=new Set();
+let fCat='Tất cả',fSort='new';
+const S=v=>typeof v==='string'?v:'';
+const status=(t,cls='')=>{const el=$('#f-status');el.hidden=!t;el.className='note '+cls;el.textContent=t||''};
+const cmsg=(t,cls)=>{$('#c-msg').innerHTML=t?`<div class="note ${cls}">${esc(t)}</div>`:''};
+function ago(t){const d=(Date.now()-t)/1000;if(!(d>=0))return'';if(d<60)return'vừa xong';if(d<3600)return Math.floor(d/60)+' phút trước';if(d<86400)return Math.floor(d/3600)+' giờ trước';if(d<604800)return Math.floor(d/86400)+' ngày trước';return new Date(t).toLocaleDateString('vi-VN')}
+function ytId(u){try{const x=new URL(u);const h=x.hostname.replace(/^www\.|^m\./,'');let id='';
+  if(h==='youtu.be')id=x.pathname.slice(1);else if(h==='youtube.com'||h==='youtube-nocookie.com'){id=x.searchParams.get('v')||(x.pathname.match(/^\/(shorts|embed|live)\/([\w-]{11})/)||[])[2]||''}
+  return /^[\w-]{11}$/.test(id)?id:''}catch(e){return''}}
+$('#f-cats').innerHTML=['Tất cả'].concat(CATS).map(c=>`<button type="button" class="chip" aria-pressed="${c===fCat}" data-c="${c}">${c}</button>`).join('');
+$('#f-cats').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;fCat=b.dataset.c;$('#f-cats').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderFeed()};
+$('#f-sort').onchange=e=>{fSort=e.target.value;renderFeed()};
+$('#c-ai').onchange=e=>{$('#c-ai-wrap').hidden=!e.target.checked};
+$('#c-alias').value=store.get('alias','');
+$('#c-video').onchange=e=>{const f=e.target.files[0];$('#c-vinfo').textContent='';if(!f)return;
+  if(!/^video\/(mp4|webm|quicktime)$/.test(f.type)){e.target.value='';return cmsg('Chỉ nhận video MP4, WebM hoặc MOV.','err')}
+  if(f.size>CFG.maxMB*1048576){e.target.value='';return cmsg(`Video quá lớn (${(f.size/1048576).toFixed(1)} MB). Tối đa ${CFG.maxMB} MB.`,'err')}
+  $('#c-vinfo').textContent=`Đã chọn: ${f.name} (${(f.size/1048576).toFixed(1)} MB)`;cmsg('')};
+
+async function loadFeed(){try{const d=await api('posts');FEED=Array.isArray(d.posts)?d.posts:[];loaded=true;renderFeed()}catch(e){if(!loaded)status(e.msg,'err')}}
+function media(p){const v=S(p.video);if(/^v\/[a-z0-9]+\.(mp4|webm|mov)$/.test(v))return `<video class="p-video" controls preload="metadata" playsinline src="/api/media/${v}"></video>`;
+  const id=ytId(S(p.link));return id?`<div class="p-yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="Video YouTube" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:''}
+function renderFeed(){
+  let list=FEED.filter(p=>p&&S(p.id)&&(fCat==='Tất cả'||p.cat===fCat));
+  list.sort(fSort==='top'?(a,b)=>(b.likes||0)-(a.likes||0)||b.t-a.t:(a,b)=>(b.pending-a.pending)||b.t-a.t);
+  const feed=$('#feed');
+  status(!FEED.length?'Chưa có bài viết nào. Hãy là người đầu tiên chia sẻ!':!list.length?'Chưa có bài nào trong chủ đề này.':'');
+  const keep=new Set(list.map(p=>p.id));
+  cards.forEach((el,k)=>{if(!keep.has(k)){el.remove();cards.delete(k)}});
+  for(const p of list){
+    let el=cards.get(p.id);
+    if(!el){el=document.createElement('article');el.className='post';el.dataset.k=p.id;
+      el.innerHTML='<div class="p-main"></div><div class="p-media"></div><div class="p-act"></div><div class="p-cmts" hidden><div class="c-list"></div><form class="c-form"><input maxlength="500" placeholder="Viết bình luận..." aria-label="Bình luận"><button>Gửi</button></form></div>';
+      cards.set(p.id,el);feed.appendChild(el)}
+    el.classList.toggle('pending',!!p.pending);
+    const ci=CATS.indexOf(p.cat),nm=S(p.alias)||'Thành viên',comments=Array.isArray(p.comments)?p.comments:[],nl=+p.likes||0,liked=!!p.liked,link=S(p.link),yt=ytId(link);
+    const main=`${p.pending?`<div class="p-pend">${amOwner?'Bài mới, đang chờ bạn duyệt':'Bài của bạn đang chờ quản trị viên duyệt. Chỉ bạn nhìn thấy bài này.'}</div>`:''}<div class="p-head"><span class="av" style="background:${CAT_C[ci]||'#ffd23f'}">${esc((nm[0]||'?').toUpperCase())}</span><b>${esc(nm)}</b><span>· ${ago(+p.t)}</span><span class="tag" style="margin-left:auto">${esc(S(p.cat)||'Khác')}</span></div><h3 class="p-title">${esc(S(p.title))}</h3><p class="p-body">${esc(S(p.body))}</p>${link.startsWith('https://')&&!yt?`<a class="p-link" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(link)}</a>`:''}${S(p.ai)?`<span class="p-ai">Có dùng AI: ${esc(S(p.ai))}</span>`:''}`;
+    const m=el.querySelector('.p-main');if(m.dataset.s!==main){m.innerHTML=main;m.dataset.s=main}
+    const md=media(p),mm=el.querySelector('.p-media');if(mm.dataset.s!==md){mm.innerHTML=md;mm.dataset.s=md}
+    const act=p.pending?`${amOwner?'<button type="button" class="approve">Duyệt bài</button>':''}${p.mine||amOwner?'<button type="button" class="del">Xóa bài</button>':''}`:`<button type="button" class="like ${liked?'on':''}" aria-pressed="${liked}">${liked?'Đã thích':'Thích'} · ${nl}</button><button type="button" class="cmt-t" aria-expanded="${openC.has(p.id)}">Bình luận · ${comments.length}</button>${p.mine||amOwner?'<button type="button" class="del">Xóa bài</button>':''}`;
+    const a=el.querySelector('.p-act');if(a.dataset.s!==act){a.innerHTML=act;a.dataset.s=act}
+    const cl=comments.map(c=>`<div class="c-item"><div class="c-meta"><b>${esc(S(c.alias)||'Thành viên')}</b><span>${ago(+c.t)}</span>${c.mine||amOwner?`<button type="button" class="c-del" data-id="${esc(S(c.id))}">Xóa</button>`:''}</div>${esc(S(c.text))}</div>`).join('');
+    const l=el.querySelector('.c-list');if(l.dataset.s!==cl){l.innerHTML=cl;l.dataset.s=cl}
+    el.querySelector('.p-cmts').hidden=!openC.has(p.id)||!!p.pending;
+  }
+  const focusIn=feed.contains(document.activeElement)||!![...feed.querySelectorAll('video')].find(v=>!v.paused);
+  if(!focusIn&&[...feed.children].map(x=>x.dataset.k).join('|')!==list.map(p=>p.id).join('|'))list.forEach(p=>feed.appendChild(cards.get(p.id)));
+}
+$('#feed').addEventListener('click',async e=>{
+  const card=e.target.closest('.post');if(!card)return;const k=card.dataset.k;
+  if(e.target.closest('.cmt-t')){openC.has(k)?openC.delete(k):openC.add(k);renderFeed();if(openC.has(k))card.querySelector('.c-form input').focus();return}
+  const b=e.target.closest('.like,.del,.c-del,.approve');if(!b)return;
+  if(b.classList.contains('del')&&b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Bấm lần nữa để xóa';setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent='Xóa bài'}},4000);return}
+  b.disabled=true;
+  try{
+    if(b.classList.contains('like'))await api('posts/'+encodeURIComponent(k)+'/like',{method:'POST'});
+    else if(b.classList.contains('approve'))await api('posts/'+encodeURIComponent(k)+'/approve',{method:'POST'});
+    else if(b.classList.contains('del'))await api('posts/'+encodeURIComponent(k),{method:'DELETE'});
+    else await api('comments/'+encodeURIComponent(b.dataset.id),{method:'DELETE'});
+    await loadFeed();
+  }catch(err){status(err.msg,'err')}
+  b.disabled=false;
+});
+$('#feed').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target.closest('.c-form');if(!f)return;
+  const k=f.closest('.post').dataset.k,inp=f.querySelector('input'),text=inp.value.trim(),alias=$('#c-alias').value.trim();if(!text)return;
+  if(!alias){cmsg('Hãy nhập tên hiển thị ở khung Đăng bài trước khi bình luận.','err');$('#c-alias').focus();return}
+  const btn=f.querySelector('button');btn.disabled=true;
+  try{await api('posts/'+encodeURIComponent(k)+'/comments',{method:'POST',body:JSON.stringify({alias,text})});inp.value='';store.set('alias',alias);award('cmt',5);await loadFeed()}catch(err){status(err.msg,'err')}
+  btn.disabled=false;
+});
+$('#composer').onsubmit=async e=>{
+  e.preventDefault();
+  const alias=$('#c-alias').value.trim(),title=$('#c-title').value.trim(),body=$('#c-body').value.trim(),link=$('#c-link').value.trim(),aiOn=$('#c-ai').checked,aiNote=$('#c-ai-note').value.trim(),file=$('#c-video').files[0];
+  if(!alias)return cmsg('Hãy nhập tên hiển thị (có thể dùng biệt danh).','err');
+  if(title.length<3)return cmsg('Tiêu đề cần ít nhất 3 ký tự.','err');
+  if(body.length<10)return cmsg('Nội dung cần ít nhất 10 ký tự.','err');
+  if(link&&!/^https:\/\/\S+$/.test(link))return cmsg('Liên kết cần bắt đầu bằng https://','err');
+  $('#c-send').disabled=true;let video='';
+  try{
+    if(file&&CFG.upload){const pg=$('#c-prog');pg.hidden=false;cmsg('Đang tải video lên...','');
+      video=await uploadVideo(file,r=>{pg.firstElementChild.style.width=(r*100).toFixed(0)+'%';cmsg(`Đang tải video lên... ${Math.round(r*100)}%`,'')});}
+    cmsg('Đang đăng...','');
+    const d=await api('posts',{method:'POST',body:JSON.stringify({alias,title,body,link,video,cat:$('#c-cat').value,ai:aiOn?(aiNote||'có'):''})});
+    store.set('alias',alias);['#c-title','#c-body','#c-link','#c-ai-note'].forEach(x=>$(x).value='');$('#c-video').value='';$('#c-vinfo').textContent='';$('#c-ai').checked=false;$('#c-ai-wrap').hidden=true;
+    cmsg(d.pending?'Đã gửi bài! Bài sẽ hiện với mọi người sau khi quản trị viên duyệt.':'Đã đăng bài!','ok');award('post',15);badge('post');await loadFeed()}
+  catch(err){cmsg(err.msg,'err')}
+  $('#c-prog').hidden=true;$('#c-prog').firstElementChild.style.width='0';$('#c-send').disabled=false;
+};
+(async()=>{try{CFG={...CFG,...await api('config')}}catch(e){}
+  $('#c-vwrap').hidden=!CFG.upload;$('#c-vmax').textContent=CFG.maxMB;
+  $('#c-rule').textContent=CFG.approval?'Bài mới sẽ hiện với mọi người sau khi quản trị viên duyệt.':'';})();
+loadFeed();
+setInterval(()=>{if(!document.hidden&&!$('#feed').contains(document.activeElement))loadFeed()},20000);
+
+/* ---------- Quản trị ---------- */
+async function checkAdmin(){if(!ADMIN){amOwner=false;return}try{const d=await api('admin');amOwner=!!d.admin}catch(e){amOwner=false}
+  if(!amOwner){ADMIN='';store.set('admin','')}$('#adm-btn').textContent=amOwner?'Thoát quản trị':'Quản trị';await loadFeed()}
+$('#adm-btn').onclick=async()=>{if(amOwner){ADMIN='';store.set('admin','');amOwner=false;$('#adm-btn').textContent='Quản trị';$('#adm-msg').textContent='';await loadFeed();return}$('#adm-form').hidden=!$('#adm-form').hidden;if(!$('#adm-form').hidden)$('#adm-key').focus()};
+$('#adm-form').onsubmit=async e=>{e.preventDefault();ADMIN=$('#adm-key').value.trim();store.set('admin',ADMIN);$('#adm-key').value='';await checkAdmin();$('#adm-msg').textContent=amOwner?'Đã vào chế độ quản trị: bạn có thể duyệt, xóa mọi bài và bình luận.':'Mã quản trị không đúng.';$('#adm-form').hidden=amOwner};
+checkAdmin();
+}
+</script>
+</body>
+</html>
