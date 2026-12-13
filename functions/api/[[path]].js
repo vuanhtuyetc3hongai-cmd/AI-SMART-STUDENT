@@ -4,10 +4,11 @@
 //
 // Cấu hình trong Cloudflare (xem README.md):
 //   Liên kết D1:   DB      - cơ sở dữ liệu lưu bài đăng (bắt buộc)
-//   Liên kết R2:   MEDIA   - kho lưu video (không bắt buộc; thiếu thì chỉ đăng được link YouTube)
+//   Liên kết KV:   MEDIA_KV - kho lưu video bằng Workers KV (miễn phí, video tối đa 25 MB)
+//   Liên kết R2:   MEDIA    - hoặc kho R2 (video lớn hơn, tối đa 95 MB). Không có cả hai thì chỉ đăng được link YouTube.
 //   Biến bí mật:   ADMIN_KEY        - mã quản trị để duyệt và gỡ bài
 //   Biến thường:   REQUIRE_APPROVAL - "1" (mặc định): bài mới chờ quản trị viên duyệt; "0": hiện ngay
-//                  MAX_VIDEO_MB     - dung lượng video tối đa, mặc định 50 (không quá 95)
+//                  MAX_VIDEO_MB     - dung lượng video tối đa, mặc định 50 (R2 tối đa 95, KV tối đa 25)
 
 const CATS = ['Sản phẩm học tập', 'Kinh nghiệm dùng AI', 'Prompt hay', 'Câu hỏi thảo luận', 'Hướng nghiệp'];
 const VIDEO_TYPES = { 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov' };
@@ -40,7 +41,8 @@ const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const newId = () => Date.now().toString(36) + crypto.randomUUID().replace(/-/g, '').slice(0, 10);
 const hasPhone = (t) => /(?<!\d)(\+?84|0)\d{9}(?!\d)/.test(t.replace(/[\s.\-]/g, ''));
 const approvalOn = (env) => String(env.REQUIRE_APPROVAL ?? '1') !== '0';
-const maxBytes = (env) => Math.min(+env.MAX_VIDEO_MB || 50, 95) * 1024 * 1024;
+const hasStore = (env) => !!(env.MEDIA || env.MEDIA_KV);
+const maxBytes = (env) => Math.min(+env.MAX_VIDEO_MB || 50, env.MEDIA ? 95 : 25) * 1024 * 1024;
 
 async function sha(s) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -61,6 +63,7 @@ async function readBody(request) {
 
 // Phát video từ R2, hỗ trợ tua (Range) để trình duyệt phát mượt.
 async function serveMedia(env, key, request) {
+  if (!env.MEDIA && env.MEDIA_KV) return serveKV(env, key, request);
   if (!env.MEDIA) return new Response('Not found', { status: 404 });
   const obj = await env.MEDIA.get(key, { range: request.headers, onlyIf: request.headers });
   if (!obj) return new Response('Not found', { status: 404 });
@@ -83,6 +86,31 @@ async function serveMedia(env, key, request) {
     h.set('content-length', String(obj.size));
   }
   return new Response(obj.body, { status, headers: h });
+}
+
+// Phát video từ Workers KV (cắt theo Range ngay trên máy chủ).
+async function serveKV(env, key, request) {
+  const { value, metadata } = await env.MEDIA_KV.getWithMetadata(key, { type: 'arrayBuffer', cacheTtl: 3600 });
+  if (!value) return new Response('Not found', { status: 404 });
+  const size = value.byteLength;
+  const h = new Headers({
+    'content-type': (metadata && metadata.type) || 'video/mp4',
+    'accept-ranges': 'bytes',
+    'cache-control': 'public, max-age=31536000, immutable',
+    'x-content-type-options': 'nosniff',
+  });
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range') || '');
+  if (m && (m[1] || m[2])) {
+    let start, end;
+    if (m[1]) { start = +m[1]; end = m[2] ? Math.min(+m[2], size - 1) : size - 1; }
+    else { start = Math.max(size - +m[2], 0); end = size - 1; }
+    if (start >= size || start > end) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size}` } });
+    h.set('content-range', `bytes ${start}-${end}/${size}`);
+    h.set('content-length', String(end - start + 1));
+    return new Response(request.method === 'HEAD' ? null : value.slice(start, end + 1), { status: 206, headers: h });
+  }
+  h.set('content-length', String(size));
+  return new Response(request.method === 'HEAD' ? null : value, { status: 200, headers: h });
 }
 
 export async function onRequest({ request, env, params }) {
@@ -108,7 +136,7 @@ export async function onRequest({ request, env, params }) {
   try {
     // ---- Cấu hình cho giao diện ----
     if (parts[0] === 'config' && method === 'GET') {
-      return json({ upload: !!env.MEDIA, maxMB: Math.round(maxBytes(env) / 1048576), approval: approvalOn(env) });
+      return json({ upload: hasStore(env), maxMB: Math.round(maxBytes(env) / 1048576), approval: approvalOn(env) });
     }
     if (parts[0] === 'admin' && method === 'GET') return json({ admin: isAdmin });
 
@@ -148,7 +176,7 @@ export async function onRequest({ request, env, params }) {
 
     // ---- Tải video lên ----
     if (parts[0] === 'upload' && method === 'POST') {
-      if (!env.MEDIA) return fail('Trang này chưa bật tính năng tải video. Bạn có thể dán link YouTube thay thế.', 400);
+      if (!hasStore(env)) return fail('Trang này chưa bật tính năng tải video. Bạn có thể dán link YouTube thay thế.', 400);
       const type = (request.headers.get('content-type') || '').split(';')[0].trim();
       const ext = VIDEO_TYPES[type];
       if (!ext) return fail('Chỉ nhận video MP4, WebM hoặc MOV.');
@@ -157,7 +185,13 @@ export async function onRequest({ request, env, params }) {
       if (size > maxBytes(env)) return fail(`Video quá lớn. Dung lượng tối đa là ${Math.round(maxBytes(env) / 1048576)} MB.`, 413);
       if (!(await allow(db, 'up:' + hour + ':' + ip, hour, 6))) return fail('Bạn tải video hơi nhiều trong giờ này, hãy thử lại sau.', 429);
       const key = `v/${newId()}.${ext}`;
-      await env.MEDIA.put(key, request.body, { httpMetadata: { contentType: type } });
+      if (env.MEDIA) {
+        await env.MEDIA.put(key, request.body, { httpMetadata: { contentType: type } });
+      } else {
+        const buf = await request.arrayBuffer();
+        if (buf.byteLength > maxBytes(env)) return fail('Video quá lớn.', 413);
+        await env.MEDIA_KV.put(key, buf, { metadata: { type } });
+      }
       await db.prepare('INSERT INTO uploads(k, device, t) VALUES(?, ?, ?)').bind(key, me, Date.now()).run();
       return json({ key });
     }
@@ -201,8 +235,8 @@ export async function onRequest({ request, env, params }) {
         db.prepare('DELETE FROM likes WHERE post_id = ?').bind(parts[1]),
         db.prepare('DELETE FROM comments WHERE post_id = ?').bind(parts[1]),
       ]);
-      if (p.video && env.MEDIA) {
-        await env.MEDIA.delete(p.video);
+      if (p.video && hasStore(env)) {
+        await (env.MEDIA || env.MEDIA_KV).delete(p.video);
         await db.prepare('DELETE FROM uploads WHERE k = ?').bind(p.video).run();
       }
       return json({ ok: true });
