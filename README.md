@@ -1,3 +1,5 @@
+> 🌐 Website: https://ai-smart-student.pages.dev
+
 # AI SMART STUDENT: hướng dẫn đưa web lên mạng
 
 Website chạy trên **Cloudflare Pages** (miễn phí). Học sinh vào bằng một đường link thường và **không cần tài khoản** để học, chơi thử thách hay đăng bài (kèm video) trong Góc chia sẻ.
